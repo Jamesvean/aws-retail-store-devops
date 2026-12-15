@@ -1,0 +1,12 @@
+NAME                                IMAGE                                                              COMMAND                  SERVICE          CREATED          STATUS                    PORTS
+aws-retail-store-cart-1             public.ecr.aws/aws-containers/retail-store-sample-cart:1.6.3       "sh -c 'java $JAVA_O…"   cart             10 minutes ago   Up 9 minutes (healthy)    8080/tcp
+aws-retail-store-carts-db-1         amazon/dynamodb-local:1.20.0                                       "java -jar DynamoDBL…"   carts-db         10 minutes ago   Up 10 minutes (healthy)   8000/tcp
+aws-retail-store-catalog-1          public.ecr.aws/aws-containers/retail-store-sample-catalog:1.6.3    "/app/main"              catalog          10 minutes ago   Up 5 minutes (healthy)    
+aws-retail-store-catalog-db-1       mariadb:10.9                                                       "docker-entrypoint.s…"   catalog-db       10 minutes ago   Up 10 minutes (healthy)   3306/tcp
+aws-retail-store-checkout-1         public.ecr.aws/aws-containers/retail-store-sample-checkout:1.6.3   "node dist/main.js"      checkout         10 minutes ago   Up 10 minutes (healthy)   
+aws-retail-store-checkout-redis-1   redis:6.0-alpine                                                   "docker-entrypoint.s…"   checkout-redis   10 minutes ago   Up 10 minutes (healthy)   6379/tcp
+aws-retail-store-opensearch-1       opensearchproject/opensearch:3.5.0                                 "./opensearch-docker…"   opensearch       10 minutes ago   Up 10 minutes (healthy)   0.0.0.0:9200->9200/tcp, [::]:9200->9200/tcp, 9300/tcp, 0.0.0.0:9600->9600/tcp, [::]:9600->9600/tcp, 9650/tcp
+aws-retail-store-orders-1           public.ecr.aws/aws-containers/retail-store-sample-orders:1.6.3     "sh -c 'java $JAVA_O…"   orders           10 minutes ago   Up 9 minutes (healthy)    8080/tcp
+aws-retail-store-orders-db-1        postgres:16.1                                                      "docker-entrypoint.s…"   orders-db        10 minutes ago   Up 10 minutes (healthy)   5432/tcp
+aws-retail-store-rabbitmq-1         rabbitmq:3-management                                              "docker-entrypoint.s…"   rabbitmq         10 minutes ago   Up 10 minutes             4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+aws-retail-store-ui-1               public.ecr.aws/aws-containers/retail-store-sample-ui:1.6.3         "sh -c 'java $JAVA_O…"   ui               10 minutes ago   Up 5 minutes (healthy)    0.0.0.0:8888->8080/tcp, [::]:8888->8080/tcp

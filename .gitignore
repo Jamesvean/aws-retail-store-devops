@@ -40,3 +40,14 @@ screenshots
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+# DevOps
+.env
+.env.*
+*.pem
+*.key
+*.log
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
