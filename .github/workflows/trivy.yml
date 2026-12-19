@@ -1,0 +1,49 @@
+name: Trivy baseline
+
+on:
+  push:
+    branches: [main, ci/trivy-baseline]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check infrastructure and secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          report=$(mktemp)
+          trap 'rm -f "$report"' EXIT
+
+          docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:0.76.2 fs \
+            --offline-scan --scanners misconfig,secret --skip-dirs /repo/.git \
+            --timeout 10m --format json /repo > "$report"
+
+          jq -e '.SchemaVersion >= 2 and (.ArtifactName != null)' "$report" >/dev/null
+
+          secrets=$(jq '[.Results[]?.Secrets[]?] | length' "$report")
+
+          issues=$(jq '[.Results[]?.Misconfigurations[]? | select(.Severity=="HIGH" or .Severity=="CRITICAL")] | length' "$report")
+
+          echo "Potential secrets: $secrets | High/critical configuration findings: $issues" >> "$GITHUB_STEP_SUMMARY"
+
+          if (( issues > 0 )); then
+            echo "::warning::Review configuration findings locally"
+          fi
+
+          if (( secrets > 0 )); then
+            echo "::error::Review potential secrets locally"
+            exit 1
+          fi
