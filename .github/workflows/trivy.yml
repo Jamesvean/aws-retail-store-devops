@@ -28,7 +28,7 @@ jobs:
           trap 'rm -f "$report"' EXIT
 
           docker run --rm -v "$PWD:/repo:ro" aquasec/trivy:0.76.2 fs \
-            --scanners misconfig,secret --skip-dirs /repo/.git \
+            --offline-scan --scanners misconfig,secret --skip-dirs /repo/.git \
             --timeout 10m --format json /repo > "$report"
 
           jq -e '.SchemaVersion >= 2 and (.ArtifactName != null)' "$report" >/dev/null
