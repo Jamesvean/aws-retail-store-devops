@@ -1,0 +1,20 @@
+pipeline {
+  agent any
+  options {
+    disableConcurrentBuilds()
+    timeout(time: 35, unit: 'MINUTES')
+  }
+  parameters {
+    booleanParam(name: 'DEPLOY', defaultValue: false, description: 'Upgrade the existing local retail-store release')
+  }
+  stages {
+    stage('Validate and smoke test') {
+      when { expression { !params.DEPLOY } }
+      steps { sh 'bash devops/jenkins/run.sh check' }
+    }
+    stage('Upgrade and verify') {
+      when { expression { params.DEPLOY } }
+      steps { sh 'bash devops/jenkins/run.sh deploy' }
+    }
+  }
+}
