@@ -1,0 +1,37 @@
+ui:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/jamesvean/retail-ui
+    tag: "sha-7ee71b601e8094e838551c407b8f107b2f1d701f"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+
+catalog:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/jamesvean/retail-catalog
+    tag: "sha-7ee71b601e8094e838551c407b8f107b2f1d701f"
+    pullPolicy: IfNotPresent
+
+cart:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/jamesvean/retail-cart
+    tag: "sha-7ee71b601e8094e838551c407b8f107b2f1d701f"
+    pullPolicy: IfNotPresent
+
+orders:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/jamesvean/retail-orders
+    tag: "sha-7ee71b601e8094e838551c407b8f107b2f1d701f"
+    pullPolicy: IfNotPresent
+
+checkout:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/jamesvean/retail-checkout
+    tag: "sha-7ee71b601e8094e838551c407b8f107b2f1d701f"
+    pullPolicy: IfNotPresent

@@ -1,0 +1,6 @@
+NAME                        READY   STATUS    RESTARTS   AGE
+carts-8499c6498b-56w8g      1/1     Running   0          7h41m
+catalog-5d85b5ffc4-42gvm    1/1     Running   0          7h41m
+checkout-6f4ff75f5d-xg87j   1/1     Running   0          7h41m
+orders-5545dd5bdc-2pqvc     1/1     Running   0          7h41m
+ui-89499f65-9jmvq           1/1     Running   0          7h41m
