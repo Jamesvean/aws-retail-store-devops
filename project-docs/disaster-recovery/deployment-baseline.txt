@@ -1,0 +1,6 @@
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+carts      1/1     1            1           7h41m
+catalog    1/1     1            1           7h41m
+checkout   1/1     1            1           7h41m
+orders     1/1     1            1           7h41m
+ui         1/1     1            1           7h41m

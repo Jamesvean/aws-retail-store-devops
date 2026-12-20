@@ -1,0 +1,2 @@
+NAME                            READY   STATUS    RESTARTS   AGE
+rollback-demo-c7c44cbcd-rrn6g   1/1     Running   0          6m26s
